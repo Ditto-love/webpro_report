@@ -6,14 +6,14 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/anime/update/<%= data.name - 1 %>" method="POST">
+  <form action="/anime/update/<%= data.id - 1 %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>作品名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
       <tr><td>制作会社</td><td><input type="text" name="animation_studio" value="<%= data.animation_studio %>"></td></tr>
       <tr><td>放送年</td><td><input type="text" name="year" value="<%= data.year %>"></td></tr>
       <tr><td>話数</td><td><input type="text" name="number" value="<%= data.number %>"></td></tr>
-      <tr><td>主な声優</td><td><input type="text" name="cv"value="<%= data.main_voice_actor %>"></td></tr>
+      <tr><td>主な声優</td><td><input type="text" name="cv"value="<%= data.cv %>"></td></tr>
     </table>
     <input type="submit" value="登録">
   </form>

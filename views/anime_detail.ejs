@@ -8,6 +8,7 @@
   <h2><%= data.name %>の詳細</h2>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>作品名</td><td>
     <a href="<%= data.anime_url %>" target="_blank" rel="noopener noreferrer">
       <%= data.name %>
@@ -18,7 +19,7 @@
     <tr><td>主な声優</td><td><%= data.cv %></td></tr>
   </table>
   <a href="/anime/edit/<%= id %>">編集</a>
-  <a href="/anime">一覧に戻る</a>
+  <a href="/anime">アニメ一覧に戻る</a>
 </body>
 </html>
 

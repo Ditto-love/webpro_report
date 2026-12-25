@@ -7,9 +7,10 @@
 <body>
   <h2>アニメ一覧</h2>
   <table>
-    <tr><th>作品名</th><th>放送年</th></tr>
+    <tr><th>ID</th><th>作品名</th><th>放送年</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
+        <td><%= row.id %></td>
         <td><a href="/anime/<%= number %>"><%= row.name %></a></td>
         <td><%= row.year %></td>
         </tr>

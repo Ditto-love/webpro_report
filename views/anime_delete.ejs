@@ -2,6 +2,7 @@
 
 <table border="1">
   <tr>
+    <th>ID</th>
     <th>作品名</th>
     <th>制作会社</th>
     <th>削除</th>
@@ -9,6 +10,7 @@
 
   <% data.forEach((item, index) => { %>
     <tr>
+      <td><%= item.id %></td>
       <td><%= item.name %></td>
       <td><%= item.animation_studio %></td>
       <td>

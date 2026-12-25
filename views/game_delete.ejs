@@ -1,0 +1,23 @@
+<h1>ゲーム作品削除</h1>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>作品名</th>
+    <th>制作会社</th>
+    <th>削除</th>
+  </tr>
+
+  <% data.forEach((item, index) => { %>
+    <tr>
+      <td><%= item.id %></td>
+      <td><%= item.name %></td>
+      <td><%= item.company %></td>
+      <td>
+        <a href="/game/delete/<%= index %>">削除</a>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<a href="/game">一覧に戻る</a>
