@@ -1,0 +1,21 @@
+<h1>アニメ作品削除</h1>
+
+<table border="1">
+  <tr>
+    <th>作品名</th>
+    <th>制作会社</th>
+    <th>削除</th>
+  </tr>
+
+  <% data.forEach((item, index) => { %>
+    <tr>
+      <td><%= item.name %></td>
+      <td><%= item.animation_studio %></td>
+      <td>
+        <a href="/anime/delete/<%= index %>">削除</a>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<a href="/anime">一覧に戻る</a>

@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>アニメ一覧</title>
+</head>
+<body>
+  <h2>アニメ一覧</h2>
+  <table>
+    <tr><th>作品名</th><th>放送年</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <td><a href="/anime/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.year %></td>
+        </tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+    <a href="/anime/create">追加</a>
+    <a href="/anime_delete">削除</a>
+</body>
+</html>

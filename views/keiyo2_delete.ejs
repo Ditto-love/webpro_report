@@ -1,0 +1,21 @@
+<h1>駅削除</h1>
+
+<table border="1">
+  <tr>
+    <th>駅コード</th>
+    <th>駅名</th>
+    <th>削除</th>
+  </tr>
+
+  <% data.forEach((item, index) => { %>
+    <tr>
+      <td><%= item.code %></td>
+      <td><%= item.name %></td>
+      <td>
+        <a href="/keiyo2/delete/<%= index %>">削除</a>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<a href="/keiyo2">一覧に戻る</a>
