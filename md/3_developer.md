@@ -7,7 +7,6 @@
 データはJavaScriptの変数内で管理する．
 
 ## 環境
-GitHubのURLは，https://github.com/Ditto-love/webpro_report#webpro_report
 
 項目 | 使用したもの |
 -|-|
@@ -18,6 +17,10 @@ GitHubのURLは，https://github.com/Ditto-love/webpro_report#webpro_report
  データ管理| JavaScriptの配列・オブジェクト |
  仕様書|Markdown　|
  ソースコード管理|GitHub|
+
+本システムのソースコードはGitHubで管理している．ソースコードおよび関連ファイルは以下のリポジトリから確認できる．
+
+GitHubリポジトリ：https://github.com/Ditto-love/webpro_report#webpro_report
 
 ## 画面デザイン
 本システムでは，利用者が操作方法を理解しやすくなるように，ページ間の移動や機能の実行に使用するリンクをボタン形式に統一した．また，ボタンの文字サイズや配置を調整し，操作しやすい画面になるようにした．
@@ -98,6 +101,9 @@ GitHubのURLは，https://github.com/Ditto-love/webpro_report#webpro_report
  漫画削除|/manga_delete|選択した作品を削除する画面|
 
 ## ページ遷移図
+本システムでは，画面内に設置したリンクやボタンをクリックすることで，各ページへ移動する．メニュー画面からアニメ・ゲーム・漫画の一覧画面へ移動できる．一覧画面では，追加や削除の操作が行える．また，一覧画面から作品名をクリックすると詳細画面が表示され，詳細画面から編集画面へ移動できる．
+
+
 ```mermaid
 stateDiagram-v2
     [*] --> メニュー画面
@@ -152,6 +158,7 @@ stateDiagram-v2
 
 
 ## HTTPメソッド
+各機能では，HTTPメソッドとリソース名を以下のように設定している．
 アニメ・ゲーム・漫画は共通の内部処理を持つため、代表してアニメ(/anime)の仕様を記載する．
 
 #### GET `/anime`
