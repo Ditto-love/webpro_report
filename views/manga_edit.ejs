@@ -9,6 +9,7 @@
   <form action="/manga/update/<%= data.id - 1 %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
       <tr><td>作品名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
       <tr><td>出版社</td><td><input type="text" name="manga_publisher" value="<%= data.manga_publisher %>"></td></tr>
       <tr><td>漫画家</td><td><input type="text" name="artist" value="<%= data.artist %>"></td></tr>
@@ -17,6 +18,6 @@
     <input type="submit" value="登録">
   </form>
   <a href="/manga/"><button type="button">一覧に戻る</button></a>
-  <a href="/public/table.html"><button type="button">メニューに戻る</button></a>
+
 </body>
 </html>

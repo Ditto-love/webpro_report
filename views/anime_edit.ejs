@@ -9,6 +9,7 @@
   <form action="/anime/update/<%= data.id - 1 %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="id" value="<%= data.id %>"></td></tr>
       <tr><td>作品名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
       <tr><td>制作会社</td><td><input type="text" name="animation_studio" value="<%= data.animation_studio %>"></td></tr>
       <tr><td>放送年</td><td><input type="text" name="year" value="<%= data.year %>"></td></tr>
@@ -18,6 +19,5 @@
     <input type="submit" value="登録">
   </form>
   <a href="/anime/"><button type="button">一覧に戻る</button></a>
-  <a href="/public/table.html"><button type="button">メニューに戻る</button></a>
 </body>
 </html>
