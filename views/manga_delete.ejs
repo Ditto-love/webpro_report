@@ -1,0 +1,23 @@
+<h1>漫画作品削除</h1>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>作品名</th>
+    <th>出版社</th>
+    <th>削除</th>
+  </tr>
+
+  <% data.forEach((item, index) => { %>
+    <tr>
+      <td><%= item.id %></td>
+      <td><%= item.name %></td>
+      <td><%= item.manga_publisher %></td>
+      <td>
+        <a href="/manga/delete/<%= index %>">削除</a>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<a href="/manga">一覧に戻る</a>

@@ -33,6 +33,19 @@ let game = [
   {id: 11, code: "CTR-P-EGDJ", name: "とびだせ どうぶつの森", releaseDate: "2012-11-08", company: "任天堂", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800}
 ];
 
+let manga = [
+  { id: 1, name: "四月は君の嘘", manga_publisher: "講談社", artist: "新川直司", year: 2011 },
+  { id: 2, name: "テニスの王子様", manga_publisher: "集英社", artist: "許斐剛", year: 1999 },
+  { id: 3, name: "ロマンチカクロック", manga_publisher: "集英社", artist: "槙ようこ", year: 2012 },
+  { id: 4, name: "青のオーケストラ", manga_publisher: "小学館", artist: "阿久井真", year: 2017 },
+  { id: 5, name: "あやかし緋扇", manga_publisher: "小学館", artist: "くまがい杏子", year: 2011 },
+  { id: 6, name: "カードキャプターさくら", manga_publisher: "講談社", artist: "CLAMP", year: 1996 },
+  { id: 7, name: "おもいで金平糖", manga_publisher: "集英社", artist: "持田あき", year: 2008 },
+  { id: 8, name: "悪役令嬢レベル99", manga_publisher: "KADOKAWA", artist: "のこみ，七夕さとり", year: 2020 },
+  { id: 9, name: "ツバサ-RESERVoir CHRoNiCLE-", manga_publisher: "講談社", artist: "CLAMP", year: 2003 },
+  { id: 10, name: "片翼のラビリンス", manga_publisher: "小学館", artist: "くまがい杏子", year: 2014 }
+];
+
 
 
 app.get("/anime",(req,res) => {
@@ -162,6 +175,68 @@ app.get("/game/delete/:number", (req, res) => {
   game.splice(number, 1);
 
   res.redirect('/game_delete');
+});
+
+
+
+
+
+
+app.get("/manga",(req,res) => {
+  res.render('manga',{data:manga});
+});
+
+app.get("/manga/create", (req, res) => {
+  res.redirect('/public/manga_new.html');
+});
+
+app.post("/manga", (req, res) => {
+  let newdata = {
+    id: manga.length + 1,
+    name: req.body.name,
+    manga_publisher: req.body.manga_publisher,
+    artist: req.body.artist,
+    year: req.body.year
+  };
+  manga.push(newdata);
+
+  res.redirect("/manga");
+});
+
+app.get("/manga/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = manga[ number ];
+  res.render('manga_edit', {id: number, data: detail} );
+});
+
+app.post("/manga/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  manga[req.params.number].name = req.body.name;
+  manga[req.params.number].manga_publisher = req.body.manga_publisher;
+  manga[req.params.number].artist = req.body.artist;
+  manga[req.params.number].year = req.body.year;
+  console.log( manga );
+  res.redirect('/manga' );
+});
+
+
+app.get("/manga/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = manga[ number ];
+  res.render('manga_detail', {id: number, data: detail} );
+});
+
+app.get("/manga_delete", (req, res) => {
+  res.render('manga_delete', {data: anime});
+});
+
+app.get("/manga/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  manga.splice(number, 1);
+
+  res.redirect('/manga_delete');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

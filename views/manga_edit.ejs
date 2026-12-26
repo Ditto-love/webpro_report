@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/manga/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>作品名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>出版社</td><td><input type="text" name="manga_publisher" value="<%= data.manga_publisher %>"></td></tr>
+      <tr><td>漫画家</td><td><input type="text" name="artist" value="<%= data.artist %>"></td></tr>
+      <tr><td>連載開始年</td><td><input type="text" name="year" value="<%= data.year %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/manga/">一覧に戻る</a>
+</body>
+</html>
