@@ -9,12 +9,16 @@
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>作品名</td><td><%= data.name %></td></tr>
+    <tr><td>作品名</td><td>
+    <a href="<%= data.manga_url %>" target="_blank" rel="noopener noreferrer">
+      <%= data.name %>
+    </a></td></tr>
     <tr><td>出版社</td><td><%= data.manga_publisher %></td></tr>
     <tr><td>漫画家</td><td><%= data.artist %></td></tr>
     <tr><td>連載開始年</td><td><%= data.year %></td></tr>
   </table>
-  <a href="/manga/edit/<%= id %>">編集</a>
-  <a href="/manga">漫画一覧に戻る</a>
+  <a href="/manga/edit/<%= id %>"><button type="button">編集</button></a>
+  <a href="/manga"><button type="button">一覧に戻る</button></a>
+  <a href="/public/table.html"><button type="button">メニューに戻る</button></a>
 </body>
 </html>

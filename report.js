@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -20,30 +22,30 @@ let anime = [
 ];
 
 let game = [
-  {id: 1, code: "CTR-P-BTSJ", name: "牧場物語 つながる新天地", releaseDate: "2014-02-27", company: "マーベラスAQL", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800},
-  {id: 2, code: "CTR-P-ABQJ", name: "牧場物語 はじまりの大地", releaseDate: "2012-02-23", company: "マーベラスAQL", hardware: "ニンテンドー3DS", players: null, price: 4800},
-  {id: 3, code: null, name: "とんがりボウシと魔法のお店", releaseDate: "2010-11-11", company: "コナミデジタルエンタテインメント", hardware: "ニンテンドーDS", players: "1人", price: 4980},
-  {id: 4, code: "TJC-DN", name: "ダウンタウン熱血物語", releaseDate: "1989-04-25", company: "テクノスジャパン", hardware: "ファミリーコンピュータ", players: "1-2人", price: 5900},
-  {id: 5, code: "CTR-P-ALZJ", name: "妖怪ウォッチ3 スキヤキ", releaseDate: "2016-12-15", company: "レベルファイブ", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800},
-  {id: 6, code: "HAC-P-AR5EA", name: "ルーンファクトリー4スペシャル", releaseDate: "2019-07-25", company: "マーベラス", hardware: "Nintendo Switch", players: "1人", price: 4980},
+  {id: 1, code: "CTR-P-BTSJ", name: "牧場物語 つながる新天地", game_url:"https://www.bokumono.com/series/tsunagaru/",  releaseDate: "2014-02-27", company: "マーベラスAQL", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800},
+  {id: 2, code: "CTR-P-ABQJ", name: "牧場物語 はじまりの大地", game_url:"https://www.bokumono.com/series/hajimari/index.html", releaseDate: "2012-02-23", company: "マーベラスAQL", hardware: "ニンテンドー3DS", players: null, price: 4800},
+  {id: 3, code: null, name: "とんがりボウシと魔法のお店", game_url:"https://www.nintendo.co.jp/ds/software/bmoj/index.html", releaseDate: "2010-11-11", company: "コナミデジタルエンタテインメント", hardware: "ニンテンドーDS", players: "1人", price: 4980},
+  {id: 4, code: "TJC-DN", name: "ダウンタウン熱血物語", game_url:"https://www.nintendo.co.jp/clv/modal/downtownmonogatari.html", releaseDate: "1989-04-25", company: "テクノスジャパン", hardware: "ファミリーコンピュータ", players: "1-2人", price: 5900},
+  {id: 5, code: "CTR-P-ALZJ", name: "妖怪ウォッチ3 スキヤキ", game_url:"https://www.youkai-watch.jp/yw3/", releaseDate: "2016-12-15", company: "レベルファイブ", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800},
+  {id: 6, code: "HAC-P-AR5EA", name: "ルーンファクトリー4スペシャル", game_url:"https://www.marv.jp/special/game/runefactory4SP/", releaseDate: "2019-07-25", company: "マーベラス", hardware: "Nintendo Switch", players: "1人", price: 4980},
   {id: 7, code: "RC815", name: "がんばれゴエモン! からくり道中", releaseDate: "1986-07-30", company: "コナミ", hardware: "ファミリーコンピュータ", players: "1-2人", price: 5300},
-  {id: 8, code: null, name: "ポケットモンスター シャイニングパール", releaseDate: "2021-11-19", company: "株式会社ポケモン", hardware: "Nintendo Switch", players: "1人", price: 6578},
-  {id: 9, code: null, name: "GO VACATION", releaseDate: "2018-12-27", company: "バンダイナムコエンターテインメント", hardware: "Nintendo Switch", players: "1-4人", price: 4980},
-  {id: 10, code: "SHVC-MW", name: "スーパーマリオワールド", releaseDate: "1990-11-21", company: "任天堂", hardware: "スーパーファミコン", players: "1-2人", price: 8000},
-  {id: 11, code: "CTR-P-EGDJ", name: "とびだせ どうぶつの森", releaseDate: "2012-11-08", company: "任天堂", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800}
+  {id: 8, code: null, name: "ポケットモンスター シャイニングパール", game_url:"https://www.pokemon.co.jp/ex/bdsp/ja/", releaseDate: "2021-11-19", company: "株式会社ポケモン", hardware: "Nintendo Switch", players: "1人", price: 6578},
+  {id: 9, code: null, name: "GO VACATION", game_url:"https://af2gc.bn-ent.net/", releaseDate: "2018-12-27", company: "バンダイナムコエンターテインメント", hardware: "Nintendo Switch", players: "1-4人", price: 4980},
+  {id: 10, code: "SHVC-MW", name: "スーパーマリオワールド", game_url:"https://www.nintendo.co.jp/n02/shvc/mw/index.html", releaseDate: "1990-11-21", company: "任天堂", hardware: "スーパーファミコン", players: "1-2人", price: 8000},
+  {id: 11, code: "CTR-P-EGDJ", name: "とびだせ どうぶつの森", game_url:"https://www.nintendo.co.jp/3ds/egdj/index.html", releaseDate: "2012-11-08", company: "任天堂", hardware: "ニンテンドー3DS", players: "1-4人", price: 4800}
 ];
 
 let manga = [
-  { id: 1, name: "四月は君の嘘", manga_publisher: "講談社", artist: "新川直司", year: 2011 },
+  { id: 1, name: "四月は君の嘘", manga_url:"https://www.kodansha.co.jp/titles/1000005660", manga_publisher: "講談社", artist: "新川直司", year: 2011 },
   { id: 2, name: "テニスの王子様", manga_publisher: "集英社", artist: "許斐剛", year: 1999 },
-  { id: 3, name: "ロマンチカクロック", manga_publisher: "集英社", artist: "槙ようこ", year: 2012 },
-  { id: 4, name: "青のオーケストラ", manga_publisher: "小学館", artist: "阿久井真", year: 2017 },
-  { id: 5, name: "あやかし緋扇", manga_publisher: "小学館", artist: "くまがい杏子", year: 2011 },
-  { id: 6, name: "カードキャプターさくら", manga_publisher: "講談社", artist: "CLAMP", year: 1996 },
-  { id: 7, name: "おもいで金平糖", manga_publisher: "集英社", artist: "持田あき", year: 2008 },
-  { id: 8, name: "悪役令嬢レベル99", manga_publisher: "KADOKAWA", artist: "のこみ，七夕さとり", year: 2020 },
-  { id: 9, name: "ツバサ-RESERVoir CHRoNiCLE-", manga_publisher: "講談社", artist: "CLAMP", year: 2003 },
-  { id: 10, name: "片翼のラビリンス", manga_publisher: "小学館", artist: "くまがい杏子", year: 2014 }
+  { id: 3, name: "ロマンチカクロック", manga_url:"https://manga-mee.jp/detail/51329　", manga_publisher: "集英社", artist: "槙ようこ", year: 2012 },
+  { id: 4, name: "青のオーケストラ", manga_url:"https://www.shogakukan.co.jp/books/volume/46214", manga_publisher: "小学館", artist: "阿久井真", year: 2017 },
+  { id: 5, name: "あやかし緋扇", manga_url:"https://www.shogakukan.co.jp/books/09134050", manga_publisher: "小学館", artist: "くまがい杏子", year: 2011 },
+  { id: 6, name: "カードキャプターさくら", manga_url:"https://www.kodansha.co.jp/comic/products/0000031602", manga_publisher: "講談社", artist: "CLAMP", year: 1996 },
+  { id: 7, name: "おもいで金平糖", manga_url:"https://rimacomiplus.jp/ribon/series/c9444600ae536", manga_publisher: "集英社", artist: "持田あき", year: 2008 },
+  { id: 8, name: "悪役令嬢レベル99", manga_url:"https://promo.kadokawa.co.jp/kadokawabooks/special/akuyakureijou-level99/", manga_publisher: "KADOKAWA", artist: "のこみ，七夕さとり", year: 2020 },
+  { id: 9, name: "ツバサ-RESERVoir CHRoNiCLE-", manga_url:"https://www.kodansha.co.jp/titles/1000000049", manga_publisher: "講談社", artist: "CLAMP", year: 2003 },
+  { id: 10, name: "片翼のラビリンス", manga_url:"https://sho-comi.com/category/kumagai_kyoko_001/", manga_publisher: "小学館", artist: "くまがい杏子", year: 2014 }
 ];
 
 

@@ -8,15 +8,20 @@
   <h2><%= data.name %>の詳細</h2>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>作品名</td><td><%= data.name %></td></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>作品名</td><td>
+    <a href="<%= data.game_url %>" target="_blank" rel="noopener noreferrer">
+      <%= data.name %>
+    </a></td></tr>
     <tr><td>制作会社</td><td><%= data.company %></td></tr>
     <tr><td>ハードウェア</td><td><%= data.hardware %></td></tr>
     <tr><td>発売日</td><td><%= data.releaseDate %></td></tr>
     <tr><td>プレイ人数</td><td><%= data.players %></td></tr>
     <tr><td>販売価格</td><td><%= data.price %></td></tr>
   </table>
-  <a href="/game/edit/<%= id %>">編集</a>
-  <a href="/game">一覧に戻る</a>
+  <a href="/game/edit/<%= id %>"><button type="button">編集</button></a>
+  <a href="/game/"><button type="button">一覧に戻る</button></a>
+  <a href="/public/table.html"><button type="button">メニューに戻る</button></a>
 </body>
 </html>
 
